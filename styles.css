@@ -1,32 +1,39 @@
 /* Color Palette: 
-   - Primary Green: #388E3C 
-   - Accent Orange: #FF9800
+   - Primary Green: #06612d (Dark Green)
+   - Accent Gold: #EC9F56
    - Background: White 
 */
 
+/* Custom Font Stack */
+:root {
+    --greenme-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --greenme-green: #06612d;
+    --greenme-gold: #EC9F56;
+}
+
 /* Basic Reset and Font Setup */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
+    font-family: var(--greenme-font);
+    line-height: 1.5; /* Slightly tighter line height for smaller cards */
     margin: 0;
     padding: 0;
-    background-color: #f8f8f8; /* Very light, off-white background */
+    background-color: #f8f8f8; 
     color: #333;
 }
 
-/* Header/Introduction Styling (Dark Green Accent) */
+/* Header/Introduction Styling (Primary Green) */
 header {
     text-align: center;
-    padding: 60px 20px 40px;
-    background-color: #388E3C; /* GreenME Primary Green */
+    padding: 40px 20px 30px; /* Reduced padding for more compactness */
+    background-color: var(--greenme-green); 
     color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 header h1 {
     margin-top: 0;
-    font-size: 2.5em;
-    border-bottom: 2px solid #FF9800; /* Orange underline accent */
+    font-size: 2em; /* Slightly smaller header font */
+    border-bottom: 2px solid var(--greenme-gold); /* Gold underline accent */
     display: inline-block;
     padding-bottom: 5px;
 }
@@ -35,67 +42,72 @@ header h1 {
 .project-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 30px; 
-    padding: 40px;
+    gap: 20px; /* Reduced gap between cards */
+    padding: 30px; /* Reduced padding around the grid */
     max-width: 1200px;
-    margin: 40px auto; 
+    margin: 30px auto; 
 }
 
-/* Individual Project Card Styling (Mostly White with Subtle Shadow) */
+/* Individual Project Card Styling */
 .project-card {
-    flex: 1 1 calc(33% - 30px); 
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
-    border-radius: 8px;
-    padding: 25px;
+    /* 1/3 layout, adjusted for smaller gap */
+    flex: 1 1 calc(33.333% - 20px); 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); 
+    border-radius: 6px; /* Slightly smaller border radius */
+    padding: 15px; /* Significantly reduced inner padding */
     background-color: white;
-    border-top: 5px solid #FF9800; /* Subtle orange top border */
-    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 3px solid var(--greenme-gold); /* Subtle gold top border */
+    transition: transform 0.2s, box-shadow 0.2s;
     display: flex; 
     flex-direction: column;
 }
 
 .project-card:hover {
-    transform: translateY(-3px); /* Lift effect on hover */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
 }
 
 .project-card h2 {
-    color: #388E3C; /* Green Title */
+    color: var(--greenme-green); 
     margin-top: 0;
-    font-size: 1.5em;
+    font-size: 1.3em; /* Smaller title font */
+    margin-bottom: 5px;
 }
 
 .project-card p {
     flex-grow: 1; 
     color: #555;
+    font-size: 0.9em; /* Smaller body text */
+    margin-bottom: 10px;
 }
 
-/* Call-to-Action (CTA) Button Styling (Orange) */
+/* Call-to-Action (CTA) Button Styling */
 .cta-button {
-    display: inline-block;
-    background-color: #FF9800; /* GreenME Accent Orange */
-    color: white;
-    padding: 10px 15px;
+    display: block; /* Make the button full width of the card */
+    background-color: var(--greenme-gold); /* Gold background */
+    color: var(--greenme-green); /* Green text on gold background */
+    padding: 8px 10px; /* Reduced padding for smaller button */
+    text-align: center;
     text-decoration: none;
-    border-radius: 5px;
-    align-self: flex-start; 
+    border-radius: 4px;
     font-weight: bold;
-    margin-top: 15px;
-    letter-spacing: 0.5px;
+    margin-top: auto; /* Pushes the button to the bottom */
+    border: 1px solid var(--greenme-gold);
 }
 
 .cta-button:hover {
-    background-color: #e68900; /* Slightly darker orange on hover */
+    background-color: darken(var(--greenme-gold), 5%); /* Slightly darker gold on hover (conceptually) */
+    opacity: 0.9;
 }
 
 /* Footer Styling */
 footer {
     text-align: center;
-    padding: 20px;
+    padding: 15px;
     border-top: 1px solid #ddd;
     background-color: white;
     color: #777;
-    font-size: 0.9em;
+    font-size: 0.8em;
 }
 
 /* Responsive adjustments for smaller screens */
