@@ -1,0 +1,110 @@
+/* Color Palette: 
+   - Primary Green: #388E3C 
+   - Accent Orange: #FF9800
+   - Background: White 
+*/
+
+/* Basic Reset and Font Setup */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8; /* Very light, off-white background */
+    color: #333;
+}
+
+/* Header/Introduction Styling (Dark Green Accent) */
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background-color: #388E3C; /* GreenME Primary Green */
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin-top: 0;
+    font-size: 2.5em;
+    border-bottom: 2px solid #FF9800; /* Orange underline accent */
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Project Grid Layout */
+.project-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; 
+    padding: 40px;
+    max-width: 1200px;
+    margin: 40px auto; 
+}
+
+/* Individual Project Card Styling (Mostly White with Subtle Shadow) */
+.project-card {
+    flex: 1 1 calc(33% - 30px); 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+    border-radius: 8px;
+    padding: 25px;
+    background-color: white;
+    border-top: 5px solid #FF9800; /* Subtle orange top border */
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; 
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-3px); /* Lift effect on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.project-card h2 {
+    color: #388E3C; /* Green Title */
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.project-card p {
+    flex-grow: 1; 
+    color: #555;
+}
+
+/* Call-to-Action (CTA) Button Styling (Orange) */
+.cta-button {
+    display: inline-block;
+    background-color: #FF9800; /* GreenME Accent Orange */
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    align-self: flex-start; 
+    font-weight: bold;
+    margin-top: 15px;
+    letter-spacing: 0.5px;
+}
+
+.cta-button:hover {
+    background-color: #e68900; /* Slightly darker orange on hover */
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    background-color: white;
+    color: #777;
+    font-size: 0.9em;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 900px) {
+    .project-grid {
+        flex-direction: column; 
+        padding: 20px;
+    }
+    .project-card {
+        flex: 1 1 100%;
+    }
+}
